@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pmp_deblur"
+version = "0.1.0"
+description = "Python port of Wen 2021 PMP blind image deblurring"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "opencv-python>=4.8",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-timeout>=2.2",
+  "scikit-image>=0.22",
+]
+
+[tool.setuptools.packages.find]
+include = ["pmp_deblur*"]
+
+[tool.pytest.ini_options]
+markers = [
+  "slow: end-to-end benchmark tests (Levin, Köhler) — opt in with -m slow",
+]
+timeout = 600

@@ -1,0 +1,13 @@
+# Runtime dependencies for pmp_deblur.
+#   pip install -r requirements.txt
+# Mirrors pyproject.toml [project].dependencies. Lower bounds (>=) match the
+# minimum versions the port is known to work with; newer releases are fine
+# (verified on numpy 2.0, scipy 1.17, opencv 4.13, PyYAML 6.0).
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+PyYAML>=6.0
+
+# For running the test suite as well, install the dev extras instead:
+#   pip install -e ".[dev]"
+# (adds pytest, pytest-timeout, scikit-image)

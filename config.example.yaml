@@ -1,0 +1,31 @@
+# PMP blind deblurring — batch config.
+# Run:  python -m pmp_deblur.batch config.example.yaml
+
+input_dir:  ./input        # folder of blurry images to process
+output_dir: ./output       # results go here (created if missing)
+
+# Blur kernel size — REQUIRED and MANUAL (PMP has no automatic estimation).
+# Odd integer; an upper bound on the blur extent in pixels. Larger handles bigger
+# blur but is slower and harder to estimate (large kernels are the most
+# failure-prone). Rule of thumb: ~1.2x the longest blur streak you can see.
+kernel_size: 31
+
+# Optional per-file overrides (filename -> kernel size) for images whose blur
+# differs from the global default.
+overrides:
+  # IMG_007.png: 51
+  # scan_3.jpg: 21
+
+save_kernel: true          # also write <name>_kernel.png (sanity-check the estimate:
+                           # a clean compact streak = good; a diffuse blob = likely bad)
+
+# --- Deblurring hyperparameters (general-purpose defaults; usually leave as-is) ---
+lambda_:       0.1         # PMP (patch-min / dark-channel-like) sparsity weight
+lambda_grad:   0.005       # L0 gradient weight used during kernel estimation
+lambda_tv:     0.001       # final TV-L2 non-blind deconvolution weight
+lambda_l0:     0.0002      # final L0 deconvolution weight (ringing path)
+weight_ring:   0           # >0 enables L0 ringing suppression — try 1 for real photos
+gamma_correct: 1.0         # gamma applied before estimation (the paper used 0.8 on Levin)
+xk_iter:       5           # inner alternating (image<->kernel) iterations per scale
+k_thresh:      20          # final kernel cleanup: zero entries below max/k_thresh
+# patch_r:     null        # PMP patch size; omit/null = auto floor(0.025*mean(H,W))
